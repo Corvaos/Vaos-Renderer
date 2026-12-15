@@ -2,7 +2,7 @@
 
 #include <vector>
 
-#include "vaos/renderer/Numerics/Vector3.h"
+#include "vaos/numerics/Vector3.h"
 #include "vaos/renderer/GLFWContext.h"
 
 namespace vaos::renderer {
@@ -12,7 +12,7 @@ public:
   GLuint vao{}, vbo{}, ebo{};
   GLsizei indexCount{};
 
-  Mesh(const std::vector<vaos::numerics::Vector3> &inputVector3s,
+  Mesh(const std::vector<vaos::numerics::Vector3<double>> &inputVector3s,
        const std::vector<unsigned int> &inputEBO) {
     indexCount = static_cast<GLsizei>(inputEBO.size());
 
@@ -26,7 +26,7 @@ public:
 
     // SET VERTICES
     glBindBuffer(GL_ARRAY_BUFFER, vbo);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vaos::numerics::Vector3) * inputVector3s.size(),
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vaos::numerics::Vector3<double>) * inputVector3s.size(),
                  inputVector3s.data(), GL_STATIC_DRAW);
 
     // SET INDICES

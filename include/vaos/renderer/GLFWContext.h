@@ -5,6 +5,12 @@
 
 #include <iostream>
 
+enum VIEW_TYPE
+{
+  ORTHOGRAPHIC,
+  PERSPECTIVE
+};
+
 namespace vaos::renderer
 {
   class GLFWContext

@@ -3,7 +3,7 @@
 #include "vaos/renderer/GLFWContext.h"
 #include "vaos/renderer/Material.h"
 #include "vaos/renderer/Mesh/Mesh.h"
-#include "vaos/renderer/Numerics/Transform.h"
+#include "vaos/numerics/Transform.h"
 
 namespace vaos::renderer
 {
@@ -20,10 +20,16 @@ namespace vaos::renderer
     {
     }
 
-    void draw(const float aspect) const
+    RenderObject(Mesh& mesh, Material& shader, const numerics::Transform& transform)
+      : mesh(mesh), shader(shader), transform(transform)
+    {
+    }
+
+    void draw() const
     {
       glBindVertexArray(mesh.vao);
-      shader.useShader(transform, aspect);
+      // glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
+      shader.drawShader(transform);
       glDrawElements(GL_TRIANGLES, mesh.indexCount, GL_UNSIGNED_INT, nullptr);
     }
   };
