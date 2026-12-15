@@ -1,4 +1,4 @@
-# Vaos Renderer v1
+# Vaos Renderer v2
 
 ## Overview
 Vaos Renderer is a basic C++ rendering framework built on top of OpenGL, meant to make initialization and management of basic shapes easier. It does so by caching standard meshes for repeated use, managing shaders, and keeping transforms to a user readable level.
@@ -9,17 +9,19 @@ The Vaos Renderer is capable of:
 * Triangle
 * Square
 * Circle (configurable resolution)
+* Tetrahedron (Triangle Pyramid)
+* Cube
 ### Rendering
 * User-defined Shaders
 * Automated Transformations
+* Camera Perspective
+  * Orthographic View
+  * Perspective View
 ### Window Management
 * Window Management Abstraction
-
-## Limitations
-The Vaos Renderer (v1) is currently limited by the following:
-* Three primitive shapes. 
-* Only 2D rendering.
-* Global rendering states, such as background color, cannot be changed. 
+### Optimizations
+* Cached Meshes
+* Shared Shader Projections
 
 ## Technologies
 * C++ 20
@@ -30,13 +32,10 @@ The Vaos Renderer (v1) is currently limited by the following:
 
 ## Future Developments
 Planned Features include:
-* 3D Rendering
 * Additional Primitive Meshes
 * Built-in Textures
 * Lighting
-* Camera
 * Customization
-* Refactoring of Numerics to the VaosNumerics library
 
 ## Design Goals
 The Vaos Renderer is designed with the primary purpose of making development of my future projects more streamlined, so I can focus on the physics behind a simulation rather than the rendering architecture. Thus, the following design goals were pursued:

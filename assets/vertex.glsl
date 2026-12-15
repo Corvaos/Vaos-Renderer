@@ -6,8 +6,9 @@ out vec3 localPosition;
 
 uniform mat4 model;
 uniform mat4 projection;
+uniform mat4 view;
 
 void main() {
     localPosition = aPos;
-    gl_Position = projection * model * vec4(aPos, 1.0);
+    gl_Position = projection * view * model * vec4(aPos, 1.0);
 }
